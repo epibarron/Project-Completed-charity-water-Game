@@ -16,9 +16,22 @@
         <div class="score-panel">
             <div class="score">Score: <span id="score">0</span></div>
             <div class="timer">Time: <span id="time">30</span>s</div>
+            <div class="goal">Goal: <span id="goal">40</span></div>
+            <div class="difficulty">
+                <label for="difficulty-select" class="sr-only">Difficulty</label>
+                <select id="difficulty-select" aria-label="Select difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
             <div class="controls">
                 <button id="start-btn">Start Game</button>
                 <button id="reset-btn" aria-label="Reset game">Reset</button>
+            </div>
+            <!-- Visual area showing collected big drops (cans/buckets) -->
+            <div id="collected-cans" class="collected-cans" aria-live="polite" title="Collected big drops">
+                <!-- filled dynamically when player collects +5 drops -->
             </div>
         </div>
         
@@ -26,6 +39,16 @@
         </div>
     </div>
     
+    <footer class="site-footer" role="contentinfo">
+        <div class="site-footer-inner">
+            <p>
+                Supported by <a href="https://www.charitywater.org/" target="_blank" rel="noopener noreferrer">charity: water</a> —
+                consider helping bring clean water to communities in need: 
+                <a href="https://www.charitywater.org/donate/" target="_blank" rel="noopener noreferrer">Donate</a>.
+            </p>
+        </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

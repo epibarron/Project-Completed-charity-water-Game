@@ -13,8 +13,36 @@
     --score-font: clamp(14px, 2.2vw, 20px);
 }
 
+/* Proxima Nova ExtraBold preference
+   To use the real Proxima Nova Extra Bold, add the font files to a `fonts/` folder
+   and uncomment the @font-face below (you must have the proper license to host it).
+
+   Example (place files in `fonts/`):
+   @font-face {
+     font-family: 'Proxima Nova';
+     src: url('./fonts/ProximaNova-Extrabold.woff2') format('woff2'),
+          url('./fonts/ProximaNova-Extrabold.woff') format('woff');
+     font-weight: 800;
+     font-style: normal;
+     font-display: swap;
+   }
+
+   Alternatively use Adobe Fonts / your webfont provider and include their embed code.
+*/
+
+/* Example @font-face for Proxima Nova Thin (100-200). Place licensed files in `fonts/` and uncomment.
+  @font-face {
+    font-family: 'Proxima Nova';
+    src: url('./fonts/ProximaNova-Thin.woff2') format('woff2'),
+       url('./fonts/ProximaNova-Thin.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+  }
+*/
+
 body{
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    font-family: 'Proxima Nova', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: linear-gradient(180deg,#e6f7ff 0%, #f7fdff 100%);
     margin:0;
     padding:24px;
@@ -27,10 +55,11 @@ body{
 }
 
 .game-title{
-    margin:0 0 8px 0;
-    font-family: "Times New Roman", Times, serif;
-    font-weight:700;
-    font-size: clamp(20px, 4.5vw, 32px);
+  margin:0 0 8px 0;
+  /* use Proxima Nova Extra Bold when available for the title */
+  font-family: 'Proxima Nova', "Helvetica Neue", Arial, sans-serif;
+  font-weight:800; /* Extra Bold */
+  font-size: clamp(20px, 4.5vw, 32px);
 }
 .title-icon{
   width: auto;
@@ -62,9 +91,9 @@ body{
   border-radius:12px;
   border:0;
   cursor:pointer;
-  color:#fff;
-  background: linear-gradient(90deg,#10b981 0%, #06b6d4 60%, #3b82f6 100%);
-  box-shadow: 0 10px 30px rgba(14,165,233,0.20), inset 0 -2px 0 rgba(255,255,255,0.06);
+  color:#0f172a; /* dark text for better contrast on yellow */
+  background: #FFC907; /* requested start button color */
+  box-shadow: 0 10px 30px rgba(255,193,7,0.20), inset 0 -2px 0 rgba(255,255,255,0.06);
   transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms, opacity 180ms;
   position:relative;
   overflow:hidden;
@@ -142,6 +171,25 @@ body{
     border: 2px solid rgba(255,255,255,0.06);
     box-shadow: 0 6px 18px rgba(0,0,0,0.28);
     font-weight:700;
+}
+
+/* When difficulty increases, make bad drops visually similar to regular drops
+   to increase confusion. Scoped under body classes applied by JS. */
+.confusing-bad .drop.bad {
+  /* use the same soft white background as good drops */
+  background: linear-gradient(180deg,#e6faff,#d7f0ff);
+  color: #1e90ff; /* match good-drop color */
+  box-shadow: 0 6px 14px rgba(30,144,255,0.08);
+  border: 2px solid rgba(30,144,255,0.10);
+  font-weight:700;
+}
+
+/* On hard, make them even closer: remove obvious border and shadow differences */
+.confusing-bad-hard .drop.bad {
+  background: linear-gradient(180deg,#e9f9ff,#def6ff);
+  color: #1e90ff;
+  box-shadow: 0 6px 10px rgba(30,144,255,0.06);
+  border: 2px solid rgba(255,255,255,0.06); /* nearly invisible */
 }
 
 /* obstacle styling: visually distinct dangerous storm that subtracts points */
@@ -252,16 +300,16 @@ body{
   transition: opacity 260ms;
 }
 #start-btn:hover::after{ opacity:1; }
-#start-btn:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 40px rgba(14,165,233,0.26); }
+#start-btn:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 40px rgba(255,193,7,0.26); }
 
 /* exciting pulse animation when pressed */
 #start-btn.excited{
   animation: start-glow 900ms ease;
 }
 @keyframes start-glow {
-  0%   { transform: scale(1); box-shadow: 0 10px 30px rgba(14,165,233,0.18); }
-  40%  { transform: scale(1.06); box-shadow: 0 24px 52px rgba(14,165,233,0.34); }
-  100% { transform: scale(1); box-shadow: 0 10px 30px rgba(14,165,233,0.18); }
+  0%   { transform: scale(1); box-shadow: 0 10px 30px rgba(255,193,7,0.18); }
+  40%  { transform: scale(1.06); box-shadow: 0 24px 52px rgba(255,193,7,0.34); }
+  100% { transform: scale(1); box-shadow: 0 10px 30px rgba(255,193,7,0.18); }
 }
 
 /* visually show disabled state clearly */
@@ -301,4 +349,62 @@ body{
 #start-btn:focus, #reset-btn:focus {
   outline: 3px solid rgba(59,130,246,0.18);
   outline-offset: 3px;
+}
+
+/* Footer with charity links */
+.site-footer{
+  margin-top:18px;
+  text-align:center;
+  color: rgba(15,23,42,0.6);
+  font-size:13px;
+  /* Prefer Proxima Nova Thin for the footer if available */
+  font-family: 'Proxima Nova', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight:200;
+}
+.site-footer .site-footer-inner{ max-width:820px; margin:0 auto; padding:12px 18px; }
+.site-footer a{ color: var(--accent); text-decoration: underline; font-weight:700; }
+.site-footer a:focus{ outline: 2px solid rgba(59,130,246,0.18); outline-offset:3px; }
+
+
+/* Collected cans container (shows icons for +5 big drops collected) */
+.collected-cans{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  margin-left:12px;
+}
+.can-icon{
+  width:28px;
+  height:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  background: linear-gradient(180deg,#fff7e6,#fff0c2);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+  font-size:16px;
+  transform-origin:center;
+  animation: can-pop 420ms ease;
+}
+@keyframes can-pop {
+  0% { transform: scale(0.6) translateY(6px); opacity:0; }
+  60% { transform: scale(1.06) translateY(-2px); opacity:1; }
+  100% { transform: scale(1) translateY(0); opacity:1; }
+}
+
+/* Small splash feedback when user clicks a drop */
+.splash{
+  position:absolute;
+  pointer-events:none;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  opacity:0.95;
+  animation: splash-anim 700ms forwards cubic-bezier(.2,.9,.2,1);
+  z-index: 999;
+}
+@keyframes splash-anim {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity:1; }
+  60% { transform: translate(-50%, -48%) scale(1.08); opacity:0.9; }
+  100% { transform: translate(-50%, -140%) scale(0.6); opacity:0; }
 }
